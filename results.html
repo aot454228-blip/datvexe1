@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kết quả tìm vé - VéXe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/pages/results.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">VX</div>
+      <span class="logo-text">Vé<span>Xe</span></span>
+    </a>
+
+    <div class="header-search" onclick="goBack()">
+      <div class="hs-seg">🚌 Xe khách</div>
+      <div class="hs-sep">|</div>
+      <div class="hs-seg">
+        <span id="hs-origin">Hà Nội</span>
+        <span class="hs-arrow">→</span>
+        <span id="hs-dest">TP. Hồ Chí Minh</span>
+      </div>
+      <div class="hs-sep">|</div>
+      <div class="hs-date" id="hs-date">Hôm nay</div>
+      <button class="hs-edit">Sửa</button>
+    </div>
+
+    <div style="color:rgba(255,255,255,0.7);font-size:13px;white-space:nowrap;">📞 1900 6067</div>
+  </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="index.html">Trang chủ</a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="#">Xe khách</a>
+    <span class="breadcrumb-sep">›</span>
+    <span id="bc-route">Hà Nội → TP. Hồ Chí Minh</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h3>🎛️ Bộ lọc</h3>
+      <button class="btn-reset" onclick="resetFilters()">Xóa lọc</button>
+    </div>
+
+    <!-- Giá -->
+    <div class="filter-section">
+      <div class="filter-title">💰 Khoảng giá</div>
+      <div class="price-range">
+        <input type="range" id="priceRange" min="50000" max="800000" value="500000"
+               step="10000" oninput="updatePrice(this.value)">
+        <div class="price-labels">
+          <span>50.000đ</span>
+          <span class="price-val" id="priceLabel">500.000đ</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Giờ đi -->
+    <div class="filter-section">
+      <div class="filter-title">🕐 Giờ khởi hành</div>
+      <div class="time-chips">
+        <div class="time-chip selected" onclick="toggleChip(this)">
+          <span class="time-chip-icon">🌅</span>
+          <span class="time-chip-label">Sáng sớm</span>
+          <span class="time-chip-range">00:00–06:00</span>
+        </div>
+        <div class="time-chip selected" onclick="toggleChip(this)">
+          <span class="time-chip-icon">☀️</span>
+          <span class="time-chip-label">Buổi sáng</span>
+          <span class="time-chip-range">06:00–12:00</span>
+        </div>
+        <div class="time-chip selected" onclick="toggleChip(this)">
+          <span class="time-chip-icon">🌤️</span>
+          <span class="time-chip-label">Buổi chiều</span>
+          <span class="time-chip-range">12:00–18:00</span>
+        </div>
+        <div class="time-chip selected" onclick="toggleChip(this)">
+          <span class="time-chip-icon">🌙</span>
+          <span class="time-chip-label">Buổi tối</span>
+          <span class="time-chip-range">18:00–24:00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nhà xe -->
+    <div class="filter-section">
+      <div class="filter-title">🚌 Nhà xe</div>
+      <div class="filter-options">
+        <label class="filter-opt">
+          <input type="checkbox" checked>
+          <span class="filter-opt-label">Phương Trang</span>
+          <span class="filter-count">12</span>
+        </label>
+        <label class="filter-opt">
+          <input type="checkbox" checked>
+          <span class="filter-opt-label">Thành Bưởi</span>
+          <span class="filter-count">8</span>
+        </label>
+        <label class="filter-opt">
+          <input type="checkbox" checked>
+          <span class="filter-opt-label">Hoàng Long</span>
+          <span class="filter-count">6</span>
+        </label>
+        <label class="filter-opt">
+          <input type="checkbox">
+          <span class="filter-opt-label">Kumho Samco</span>
+          <span class="filter-count">5</span>
+        </label>
+        <label class="filter-opt">
+          <input type="checkbox">
+          <span class="filter-opt-label">Hà Sơn Hải Vân</span>
+          <span class="filter-count">4</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Loại xe -->
+    <div class="filter-section">
+      <div class="filter-title">💺 Loại xe</div>
+      <div class="filter-options">
+        <label class="filter-opt">
+          <input type="checkbox" checked>
+          <span class="filter-opt-label">Limousine</span>
+          <span class="filter-count">9</span>
+        </label>
+        <label class="filter-opt">
+          <input type="checkbox" checked>
+          <span class="filter-opt-label">Giường nằm</span>
+          <span class="filter-count">18</span>
+        </label>
+        <label class="filter-opt">
+          <input type="checkbox" checked>
+          <span class="filter-opt-label">Ghế ngồi</span>
+          <span class="filter-count">8</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Tiện ích -->
+    <div class="filter-section">
+      <div class="filter-title">✨ Tiện ích</div>
+      <div class="filter-options">
+        <label class="filter-opt">
+          <input type="checkbox">
+          <span class="filter-opt-label">Có WiFi</span>
+        </label>
+        <label class="filter-opt">
+          <input type="checkbox">
+          <span class="filter-opt-label">Có điều hòa</span>
+        </label>
+        <label class="filter-opt">
+          <input type="checkbox">
+          <span class="filter-opt-label">Có cổng sạc USB</span>
+        </label>
+        <label class="filter-opt">
+          <input type="checkbox">
+          <span class="filter-opt-label">Đón tại nhà</span>
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RESULTS -->
+  <div class="results-col">
+
+    <!-- Date tabs -->
+    <div class="date-tabs" id="dateTabs"></div>
+
+    <!-- Sort bar -->
+    <div class="results-bar">
+      <div class="results-count">
+        Tìm thấy <strong id="totalCount">26</strong> chuyến xe
+        <span id="routeLabel" style="color:var(--gray)"> · Hà Nội → TP. Hồ Chí Minh</span>
+      </div>
+      <div class="sort-wrap">
+        <span class="sort-label">Sắp xếp:</span>
+        <div class="sort-btns">
+          <button class="sort-btn active" onclick="sortBy('price', this)">Giá thấp nhất</button>
+          <button class="sort-btn" onclick="sortBy('time', this)">Khởi hành sớm</button>
+          <button class="sort-btn" onclick="sortBy('rating', this)">Đánh giá cao</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trip cards -->
+    <div id="tripList"></div>
+
+  </div>
+</div>
+
+<!-- BOOKING DRAWER ══════════════════════════ -->
+
+<!-- Overlay -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+
+<!-- Drawer panel -->
+<div class="drawer-panel" id="drawerPanel">
+
+  <div class="dr-header">
+    <div class="dr-toprow">
+      <div>
+        <div class="dr-trip-info" id="dr-trip-info">Phương Trang · Limousine</div>
+        <div class="dr-trip-name" id="dr-trip-name">Hà Nội → TP. Hồ Chí Minh</div>
+      </div>
+      <div class="dr-close" onclick="closeDrawer()">✕</div>
+    </div>
+
+    <div class="dr-steps">
+      <div class="dr-step" onclick="drGoStep(1)">
+        <div class="dr-step-circle active" id="dsc1">1</div>
+        <div class="dr-step-label active" id="dsl1">Chọn ghế</div>
+      </div>
+      <div class="dr-step-line" id="dln1"></div>
+      <div class="dr-step" onclick="drGoStep(2)">
+        <div class="dr-step-circle inactive" id="dsc2">2</div>
+        <div class="dr-step-label" id="dsl2">Thông tin</div>
+      </div>
+      <div class="dr-step-line" id="dln2"></div>
+      <div class="dr-step" onclick="drGoStep(3)">
+        <div class="dr-step-circle inactive" id="dsc3">3</div>
+        <div class="dr-step-label" id="dsl3">Thanh toán</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dr-body" id="drBody"></div>
+
+  <div class="dr-footer" id="drFooter">
+    <div class="dr-price-row">
+      <div>
+        <div class="dr-price-big" id="drPriceBig">0đ</div>
+        <div class="dr-price-sub" id="drPriceSub">Chưa chọn ghế</div>
+      </div>
+      <div class="dr-footer-btns">
+        <button class="btn-dr-back" id="btnDrBack" onclick="drBack()" style="display:none;">← Quay lại</button>
+        <button class="btn-dr-next" id="btnDrNext" onclick="drNext()">Tiếp theo →</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/pages/results.js"></script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kết quả vé máy bay - VéXe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/pages/results_flight.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">VX</div>
+      <span class="logo-text">Vé<span>Xe</span></span>
+    </a>
+    <div class="header-search" onclick="goBack()">
+      <div class="hs-seg">✈️ Máy bay</div>
+      <div class="hs-sep">|</div>
+      <div class="hs-seg">
+        <span id="hs-origin">Hà Nội</span>
+        <span class="hs-arrow">→</span>
+        <span id="hs-dest">TP. Hồ Chí Minh</span>
+      </div>
+      <div class="hs-sep">|</div>
+      <div class="hs-date" id="hs-date">Hôm nay</div>
+      <div class="hs-sep">|</div>
+      <span class="hs-class">Phổ thông · 1 khách</span>
+      <button class="hs-edit">Sửa</button>
+    </div>
+    <div style="color:rgba(255,255,255,0.7);font-size:13px;white-space:nowrap;">📞 1900 6067</div>
+  </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="index.html">Trang chủ</a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="#">Máy bay</a>
+    <span class="breadcrumb-sep">›</span>
+    <span id="bc-route">Hà Nội → TP. Hồ Chí Minh</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h3>🎛️ Bộ lọc</h3>
+      <button class="btn-reset" onclick="resetFilters()">Xóa lọc</button>
+    </div>
+
+    <!-- Giá -->
+    <div class="filter-section">
+      <div class="filter-title">💰 Khoảng giá</div>
+      <div class="price-range">
+        <input type="range" id="priceRange" min="400000" max="6000000" value="3000000"
+               step="100000" oninput="updatePrice(this.value)">
+        <div class="price-labels">
+          <span>400.000đ</span>
+          <span class="price-val" id="priceLabel">3.000.000đ</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Điểm dừng -->
+    <div class="filter-section">
+      <div class="filter-title">✈️ Điểm dừng</div>
+      <div class="stop-chips">
+        <div class="stop-chip selected" onclick="toggleStop(this)">Tất cả</div>
+        <div class="stop-chip" onclick="toggleStop(this)">Bay thẳng</div>
+        <div class="stop-chip" onclick="toggleStop(this)">1 điểm</div>
+      </div>
+    </div>
+
+    <!-- Giờ bay -->
+    <div class="filter-section">
+      <div class="filter-title">🕐 Giờ cất cánh</div>
+      <div class="time-chips">
+        <div class="time-chip selected" onclick="toggleChip(this)">
+          <span class="time-chip-icon">🌅</span>
+          <span class="time-chip-label">Sáng sớm</span>
+          <span class="time-chip-range">00:00–06:00</span>
+        </div>
+        <div class="time-chip selected" onclick="toggleChip(this)">
+          <span class="time-chip-icon">☀️</span>
+          <span class="time-chip-label">Buổi sáng</span>
+          <span class="time-chip-range">06:00–12:00</span>
+        </div>
+        <div class="time-chip selected" onclick="toggleChip(this)">
+          <span class="time-chip-icon">🌤️</span>
+          <span class="time-chip-label">Buổi chiều</span>
+          <span class="time-chip-range">12:00–18:00</span>
+        </div>
+        <div class="time-chip selected" onclick="toggleChip(this)">
+          <span class="time-chip-icon">🌙</span>
+          <span class="time-chip-label">Buổi tối</span>
+          <span class="time-chip-range">18:00–24:00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hãng bay -->
+    <div class="filter-section">
+      <div class="filter-title">🏢 Hãng bay</div>
+      <div class="filter-options">
+        <label class="filter-opt">
+          <input type="checkbox" checked>
+          <span class="filter-opt-label">Vietnam Airlines</span>
+          <span class="filter-count">14</span>
+        </label>
+        <label class="filter-opt">
+          <input type="checkbox" checked>
+          <span class="filter-opt-label">VietJet Air</span>
+          <span class="filter-count">18</span>
+        </label>
+        <label class="filter-opt">
+          <input type="checkbox" checked>
+          <span class="filter-opt-label">Bamboo Airways</span>
+          <span class="filter-count">10</span>
+        </label>
+        <label class="filter-opt">
+          <input type="checkbox">
+          <span class="filter-opt-label">Pacific Airlines</span>
+          <span class="filter-count">6</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Hạng ghế -->
+    <div class="filter-section">
+      <div class="filter-title">💺 Hạng ghế</div>
+      <div class="filter-options">
+        <label class="filter-opt">
+          <input type="checkbox" checked>
+          <span class="filter-opt-label">Phổ thông</span>
+          <span class="filter-count">32</span>
+        </label>
+        <label class="filter-opt">
+          <input type="checkbox" checked>
+          <span class="filter-opt-label">Phổ thông linh hoạt</span>
+          <span class="filter-count">10</span>
+        </label>
+        <label class="filter-opt">
+          <input type="checkbox" checked>
+          <span class="filter-opt-label">Thương gia</span>
+          <span class="filter-count">6</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Tiện ích -->
+    <div class="filter-section">
+      <div class="filter-title">✨ Tiện ích</div>
+      <div class="filter-options">
+        <label class="filter-opt"><input type="checkbox"><span class="filter-opt-label">Có WiFi</span></label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-opt-label">Bao gồm bữa ăn</span></label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-opt-label">Hành lý ký gửi</span></label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-opt-label">Hoàn vé miễn phí</span></label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RESULTS -->
+  <div class="results-col">
+    <div class="date-tabs" id="dateTabs"></div>
+
+    <div class="results-bar">
+      <div class="results-count">
+        Tìm thấy <strong id="totalCount">6</strong> chuyến bay
+        <span id="routeLabel" style="color:var(--gray)"> · Hà Nội → TP. Hồ Chí Minh</span>
+      </div>
+      <div class="sort-wrap">
+        <span class="sort-label">Sắp xếp:</span>
+        <div class="sort-btns">
+          <button class="sort-btn active" onclick="sortBy('price',this)">Giá thấp nhất</button>
+          <button class="sort-btn" onclick="sortBy('time',this)">Cất cánh sớm</button>
+          <button class="sort-btn" onclick="sortBy('duration',this)">Bay nhanh nhất</button>
+          <button class="sort-btn" onclick="sortBy('rating',this)">Đánh giá cao</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="flightList"></div>
+  </div>
+</div>
+
+<!-- DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer-panel" id="drawerPanel">
+  <div class="dr-header">
+    <div class="dr-toprow">
+      <div>
+        <div class="dr-flight-info" id="dr-flight-info">Vietnam Airlines · VN-123</div>
+        <div class="dr-flight-name" id="dr-flight-name">HAN → SGN · 06:00</div>
+      </div>
+      <div class="dr-close" onclick="closeDrawer()">✕</div>
+    </div>
+    <div class="dr-steps">
+      <div class="dr-step" onclick="drGoStep(1)">
+        <div class="dr-step-circle active" id="dsc1">1</div>
+        <div class="dr-step-label active" id="dsl1">Hạng & Khách</div>
+      </div>
+      <div class="dr-step-line" id="dln1"></div>
+      <div class="dr-step" onclick="drGoStep(2)">
+        <div class="dr-step-circle inactive" id="dsc2">2</div>
+        <div class="dr-step-label" id="dsl2">Thông tin</div>
+      </div>
+      <div class="dr-step-line" id="dln2"></div>
+      <div class="dr-step" onclick="drGoStep(3)">
+        <div class="dr-step-circle inactive" id="dsc3">3</div>
+        <div class="dr-step-label" id="dsl3">Thanh toán</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dr-body" id="drBody"></div>
+
+  <div class="dr-footer" id="drFooter">
+    <div class="dr-price-row">
+      <div>
+        <div class="dr-price-big" id="drPriceBig">0đ</div>
+        <div class="dr-price-sub" id="drPriceSub">1 hành khách · Phổ thông</div>
+      </div>
+      <div class="dr-footer-btns">
+        <button class="btn-dr-back" id="btnDrBack" onclick="drBack()" style="display:none;">← Quay lại</button>
+        <button class="btn-dr-next" id="btnDrNext" onclick="drNext()">Tiếp theo →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/pages/results_flight.js"></script>
+</body>
+</html>

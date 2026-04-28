@@ -1,0 +1,288 @@
+/* ===========================
+   Reset
+   =========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===========================
+   Biến màu
+   =========================== */
+:root {
+  --primary:    #0064F0;
+  --bg:         #f0f4f8;
+  --surface:    #ffffff;
+  --border:     #d1dbe8;
+  --text:       #1a202c;
+  --text-muted: #6b7a90;
+  --link:       #0064F0;
+}
+/* ===========================
+   Body
+   =========================== */
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===========================
+   Header
+   =========================== */
+header {
+  background: #0055C8;
+  border-bottom: none;
+  height: 64px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+}
+/* ===========================
+   Logo
+   =========================== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  background: #FFC500;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+  color: #00367A;
+  letter-spacing: -1px;
+}
+
+.logo-text {
+  font-weight: 700;
+  font-size: 22px;
+  color: white;
+  letter-spacing: -0.5px;
+}
+
+.logo-text span {
+  color: #FFC500;
+}
+/* ===========================
+   Main
+   =========================== */
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+/* ===========================
+   Card
+   =========================== */
+.card {
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10);
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.card-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.card-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+/* ===========================
+   Form Group
+   =========================== */
+.form-group {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+/* ===========================
+   Input
+   =========================== */
+input[type="tel"],
+input[type="password"],
+input[type="text"] {
+  width: 100%;
+  height: 46px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: #fff;
+  outline: none;
+}
+
+input::placeholder {
+  color: #b0bac9;
+}
+
+input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 100, 240, 0.12);
+}
+
+/* ===========================
+   Phone Row
+   =========================== */
+.phone-row {
+  display: flex;
+  gap: 8px;
+}
+
+.phone-prefix {
+  width: 72px;
+  height: 46px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* ===========================
+   Quên mật khẩu
+   =========================== */
+.forgot {
+  display: block;
+  text-align: right;
+  font-size: 0.78rem;
+  color: var(--link);
+  text-decoration: none;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.forgot:hover {
+  opacity: 0.75;
+}
+
+/* ===========================
+   Nút Đăng nhập
+   =========================== */
+.btn-primary {
+  width: 100%;
+  height: 48px;
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+/* ===========================
+   Divider
+   =========================== */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ===========================
+   Nút Google
+   =========================== */
+.btn-google {
+  width: 100%;
+  height: 46px;
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-google:hover {
+  background: #f8faff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+/* ===========================
+   Signup Row
+   =========================== */
+.signup-row {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.signup-row a {
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.signup-row a:hover {
+  opacity: 0.75;
+}
+
+/* ===========================
+   Footer
+   =========================== */
+footer {
+  background: #ffffff;
+  border-top: 1px solid var(--border);
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
